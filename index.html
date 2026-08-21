@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>VibeBook - Video Social Platform</title>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: #18191a;
+      color: #e4e6eb;
+      padding-bottom: 70px;
+    }
+
+    /* Scrollbar styling */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #242526;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #3a3b3c;
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #4e4f50;
+    }
+
+    /* Top Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #242526;
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #3a3b3c;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 700;
+      color: #1877f2;
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .logo i {
+      font-size: 28px;
+    }
+
+    .search-bar {
+      background: #3a3b3c;
+      border-radius: 24px;
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 200px;
+    }
+
+    .search-bar input {
+      background: transparent;
+      border: none;
+      color: #e4e6eb;
+      outline: none;
+      width: 100%;
+      font-size: 14px;
+    }
+
+    .search-bar input::placeholder {
+      color: #8a8d91;
+    }
+
+    .search-bar i {
+      color: #8a8d91;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-icon {
+      background: #3a3b3c;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.3s;
+      font-size: 18px;
+      color: #e4e6eb;
+      border: none;
+    }
+
+    .nav-icon:hover {
+      background: #4e4f50;
+    }
+
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1877f2, #42b72a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      color: white;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    /* Main Layout */
+    .container {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Stories */
+    .stories {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 8px 0 16px;
+      scrollbar-width: none;
+    }
+
+    .stories::-webkit-scrollbar {
+      display: none;
+    }
+
+    .story {
+      min-width: 100px;
+      height: 170px;
+      border-radius: 12px;
+      background: #242526;
+      position: relative;
+      cursor: pointer;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 2px solid #1877f2;
+      transition: transform 0.3s;
+    }
+
+    .story:hover {
+      transform: scale(1.03);
+    }
+
+    .story img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .story .story-avatar {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 3px solid #1877f2;
+      background: #242526;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .story .story-name {
+      position: absolute;
+      bottom: 4px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 10px;
+      color: white;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.8);
+      white-space: nowrap;
+    }
+
+    .story .add-story {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1877f2;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      border: 3px solid #242526;
+    }
+
+    /* Create Post */
+    .create-post {
+      background: #242526;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    }
+
+    .create-post-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .create-post-top .avatar {
+      width: 40px;
+      height: 40px;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .create-post-top input {
+      flex: 1;
+      background: #3a3b3c;
+      border: none;
+      border-radius: 24px;
+      padding: 10px 16px;
+      color: #e4e6eb;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .create-post-top input::placeholder {
+      color: #8a8d91;
+    }
+
+    .create-post-divider {
+      height: 1px;
+      background: #3a3b3c;
+      margin: 12px 0;
+    }
+
+    .create-post-actions {
+      display: flex;
+      justify-content: space-around;
+    }
+
+    .create-post-actions button {
+      background: transparent;
+      border: none;
+      color: #b0b3b8;
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.3s;
+    }
+
+    .create-post-actions button:hover {
+      background: #3a3b3c;
+    }
+
+    .create-post-actions .live { color: #e74c3c; }
+    .create-post-actions .photo { color: #42b72a; }
+    .create-post-actions .feeling { color: #f7b928; }
+
+    /* Filter Tabs */
+    .filter-tabs {
+      display: flex;
+      gap: 4px;
+      background: #242526;
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 16px;
+    }
+
+    .filter-tabs button {
+      flex: 1;
+      padding: 10px;
+      background: transparent;
+      border: none;
+      color: #b0b3b8;
+      font-weight: 600;
+      font-size: 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .filter-tabs button.active {
+      background: #3a3b3c;
+      color: #e4e6eb;
+    }
+
+    .filter-tabs button:hover:not(.active) {
+      background: #3a3b3c;
+    }
+
+    /* Video Post */
+    .video-post {
+      background: #242526;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    }
+
+    .video-header {
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .video-header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .video-header-left .avatar {
+      width: 36px;
+      height: 36px;
+      font-size: 14px;
+    }
+
+    .video-info .name {
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .video-info .time {
+      font-size: 12px;
+      color: #8a8d91;
+    }
+
+    .video-header-right {
+      color: #8a8d91;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 8px;
+    }
+
+    .video-header-right:hover {
+      background: #3a3b3c;
+    }
+
+    /* Video Container */
+    .video-container {
+      position: relative;
+      background: #000;
+      width: 100%;
+      aspect-ratio: 16/9;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .video-container video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .video-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0,0,0,0.2);
+      transition: background 0.3s;
+    }
+
+    .video-overlay:hover {
+      background: rgba(0,0,0,0.4);
+    }
+
+    .play-btn {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.2);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      color: white;
+      border: 2px solid rgba(255,255,255,0.3);
+      transition: transform 0.3s, background 0.3s;
+    }
+
+    .video-overlay:hover .play-btn {
+      transform: scale(1.1);
+      background: rgba(255,255,255,0.3);
+    }
+
+    .video-duration {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(0,0,0,0.8);
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    /* Video Actions */
+    .video-actions {
+      padding: 8px 16px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .video-actions-left {
+      display: flex;
+      gap: 16px;
+    }
+
+    .video-actions-left button {
+      background: transparent;
+      border: none;
+      color: #b0b3b8;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      cursor: pointer;
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: all 0.3s;
+    }
+
+    .video-actions-left button:hover {
+      background: #3a3b3c;
+    }
+
+    .video-actions-left button.liked {
+      color: #1877f2;
+    }
+
+    .video-actions-left button.liked i {
+      animation: likeAnim 0.4s ease;
+    }
+
+    @keyframes likeAnim {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.4); }
+      100% { transform: scale(1); }
+    }
+
+    .video-actions-right button {
+      background: transparent;
+      border: none;
+      color: #b0b3b8;
+      font-size: 14px;
+      cursor: pointer;
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: background 0.3s;
+    }
+
+    .video-actions-right button:hover {
+      background: #3a3b3c;
+    }
+
+    /* Video Description */
+    .video-description {
+      padding: 0 16px 12px;
+    }
+
+    .video-description .views {
+      font-size: 13px;
+      color: #8a8d91;
+      margin-bottom: 4px;
+    }
+
+    .video-description .caption {
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .video-description .caption .hashtag {
+      color: #1877f2;
+      cursor: pointer;
+    }
+
+    /* Comments */
+    .comments-section {
+      padding: 0 16px 12px;
+      border-top: 1px solid #3a3b3c;
+      padding-top: 12px;
+    }
+
+    .comments-section .comment-input {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .comments-section .comment-input .avatar {
+      width: 32px;
+      height: 32px;
+      font-size: 12px;
+    }
+
+    .comments-section .comment-input input {
+      flex: 1;
+      background: #3a3b3c;
+      border: none;
+      border-radius: 24px;
+      padding: 8px 16px;
+      color: #e4e6eb;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .comments-section .comment-input input::placeholder {
+      color: #8a8d91;
+    }
+
+    .comments-section .comment-input button {
+      background: transparent;
+      border: none;
+      color: #1877f2;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 6px 12px;
+    }
+
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #242526;
+      display: flex;
+      justify-content: space-around;
+      padding: 6px 0 10px;
+      border-top: 1px solid #3a3b3c;
+      z-index: 100;
+    }
+
+    .bottom-nav button {
+      background: transparent;
+      border: none;
+      color: #b0b3b8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 10px;
+      cursor: pointer;
+      padding: 4px 12px;
+      transition: color 0.3s;
+      position: relative;
+    }
+
+    .bottom-nav button i {
+      font-size: 22px;
+    }
+
+    .bottom-nav button.active {
+      color: #1877f2;
+    }
+
+    .bottom-nav button:hover {
+      color: #e4e6eb;
+    }
+
+    .bottom-nav .badge {
+      position: absolute;
+      top: -2px;
+      right: 4px;
+      background: #e74c3c;
+      color: white;
+      font-size: 10px;
+      padding: 1px 6px;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .search-bar {
+        min-width: 120px;
+      }
+      .search-bar input {
+        font-size: 12px;
+      }
+      .story {
+        min-width: 80px;
+        height: 140px;
+      }
+      .container {
+        padding: 8px;
+      }
+      .video-actions-left button {
+        font-size: 12px;
+        padding: 4px 8px;
+      }
+      .create-post-actions button {
+        font-size: 12px;
+        padding: 6px 12px;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .nav-right .nav-icon {
+        width: 34px;
+        height: 34px;
+        font-size: 15px;
+      }
+      .logo {
+        font-size: 20px;
+      }
+      .story {
+        min-width: 70px;
+        height: 120px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="nav-left">
+    <div class="logo">
+      <i class="fab fa-facebook" style="color: #1877f2;"></i> VibeBook
+    </div>
+    <div class="search-bar">
+      <i class="fas fa-search"></i>
+      <input type="text" placeholder="Search videos...">
+    </div>
+  </div>
+  <div class="nav-right">
+    <button class="nav-icon" onclick="showToast('📱 Notifications')">
+      <i class="fas fa-bell"></i>
+    </button>
+    <button class="nav-icon" onclick="showToast('💬 Messages')">
+      <i class="fas fa-comment-dots"></i>
+    </button>
+    <div class="avatar" onclick="showToast('👤 Profile')">JD</div>
+  </div>
+</nav>
+
+<!-- Main Container -->
+<div class="container">
+
+  <!-- Stories -->
+  <div class="stories">
+    <div class="story" onclick="showToast('📸 Create story')">
+      <div style="background: #3a3b3c; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; flex-direction: column; color: #8a8d91;">
+        <div class="add-story"><i class="fas fa-plus"></i></div>
+        <div style="font-size: 12px; margin-top: 8px; color: #e4e6eb;">Create Story</div>
+      </div>
+    </div>
+    <div class="story" onclick="showToast('📸 Sarah\'s story')">
+      <img src="https://picsum.photos/200/300?random=1" alt="story">
+      <div class="story-avatar" style="background: #e74c3c;">S</div>
+      <div class="story-name">Sarah</div>
+    </div>
+    <div class="story" onclick="showToast('📸 Mike\'s story')">
+      <img src="https://picsum.photos/200/300?random=2" alt="story">
+      <div class="story-avatar" style="background: #2ecc71;">M</div>
+      <div class="story-name">Mike</div>
+    </div>
+    <div class="story" onclick="showToast('📸 Emma\'s story')">
+      <img src="https://picsum.photos/200/300?random=3" alt="story">
+      <div class="story-avatar" style="background: #f39c12;">E</div>
+      <div class="story-name">Emma</div>
+    </div>
+    <div class="story" onclick="showToast('📸 Alex\'s story')">
+      <img src="https://picsum.photos/200/300?random=4" alt="story">
+      <div class="story-avatar" style="background: #3498db;">A</div>
+      <div class="story-name">Alex</div>
+    </div>
+  </div>
+
+  <!-- Create Post -->
+  <div class="create-post">
+    <div class="create-post-top">
+      <div class="avatar">JD</div>
+      <input type="text" placeholder="What's on your mind?" onclick="showToast('✏️ Create a post')">
+    </div>
+    <div class="create-post-divider"></div>
+    <div class="create-post-actions">
+      <button class="live" onclick="showToast('🔴 Go Live')"><i class="fas fa-video"></i> Live</button>
+      <button class="photo" onclick="showToast('🖼️ Add photo/video')"><i class="fas fa-image"></i> Photo/Video</button>
+      <button class="feeling" onclick="showToast('😊 How are you feeling?')"><i class="fas fa-smile"></i> Feeling</button>
+    </div>
+  </div>
+
+  <!-- Filter Tabs -->
+  <div class="filter-tabs">
+    <button class="active" onclick="filterVideos('all', this)"><i class="fas fa-fire"></i> Trending</button>
+    <button onclick="filterVideos('new', this)"><i class="fas fa-clock"></i> Latest</button>
+    <button onclick="filterVideos('popular', this)"><i class="fas fa-eye"></i> Most Viewed</button>
+  </div>
+
+  <!-- Video Feed -->
+  <div id="videoFeed">
+
+    <!-- Video 1 -->
+    <div class="video-post" data-category="trending">
+      <div class="video-header">
+        <div class="video-header-left">
+          <div class="avatar" style="background: #e74c3c;">JM</div>
+          <div class="video-info">
+            <div class="name">Jessica Martinez</div>
+            <div class="time">2 hours ago · <i class="fas fa-globe"></i></div>
+          </div>
+        </div>
+        <div class="video-header-right" onclick="showToast('⚙️ More options')">
+          <i class="fas fa-ellipsis-h"></i>
+        </div>
+      </div>
+      <div class="video-container" onclick="togglePlay(this)">
+        <video src="https://www.w3schools.com/html/mov_bbb.mp4" muted playsinline></video>
+        <div class="video-overlay">
+          <div class="play-btn"><i class="fas fa-play"></i></div>
+        </div>
+        <div class="video-duration">2:34</div>
+      </div>
+      <div class="video-actions">
+        <div class="video-actions-left">
+          <button onclick="likeVideo(this)"><i class="fas fa-thumbs-up"></i> <span>1.2K</span></button>
+          <button onclick="showToast('💬 Comments')"><i class="fas fa-comment"></i> <span>84</span></button>
+          <button onclick="showToast('↗️ Share')"><i class="fas fa-share"></i> <span>32</span></button>
+        </div>
+        <div class="video-actions-right">
+          <button onclick="showToast('💾 Save')"><i class="fas fa-bookmark"></i></button>
+        </div>
+      </div>
+      <div class="video-description">
+        <div class="views">1.2M views</div>
+        <div class="caption">
+          Amazing sunset at the beach! 🌅 <span class="hashtag">#sunset</span> <span class="hashtag">#beach</span> <span class="hashtag">#nature</span>
+        </div>
+      </div>
+      <div class="comments-section">
+        <div class="comment-input">
+          <div class="avatar" style="background: #9b59b6;">JD</div>
+          <input type="text" placeholder="Write a comment..." onclick="showToast('💬 Comment')">
+          <button onclick="showToast('💬 Comment sent')">Post</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Video 2 -->
+    <div class="video-post" data-category="popular">
+      <div class="video-header">
+        <div class="video-header-left">
+          <div class="avatar" style="background: #2ecc71;">AT</div>
+          <div class="video-info">
+            <div class="name">Alex Thompson</div>
+            <div class="time">5 hours ago · <i class="fas fa-globe"></i></div>
+          </div>
+        </div>
+        <div class="video-header-right" onclick="showToast('⚙️ More options')">
+          <i class="fas fa-ellipsis-h"></i>
+        </div>
+      </div>
+      <div class="video-container" onclick="togglePlay(this)">
+        <video src="https://www.w3schools.com/html/mov_bbb.mp4" muted playsinline></video>
+        <div class="video-overlay">
+          <div class="play-btn"><i class="fas fa-play"></i></div>
+        </div>
+        <div class="video-duration">5:12</div>
+      </div>
+      <div class="video-actions">
+        <div class="video-actions-left">
+          <button onclick="likeVideo(this)"><i class="fas fa-thumbs-up"></i> <span>3.4K</span></button>
+          <button onclick="showToast('💬 Comments')"><i class="fas fa-comment"></i> <span>156</span></button>
+          <button onclick="showToast('↗️ Share')"><i class="fas fa-share"></i> <span>89</span></button>
+        </div>
+        <div class="video-actions-right">
+          <button onclick="showToast('💾 Save')"><i class="fas fa-bookmark"></i></button>
+        </div>
+      </div>
+      <div class="video-description">
+        <div class="views">2.8M views</div>
+        <div class="caption">
+          Cooking my favorite pasta recipe! 🍝 <span class="hashtag">#cooking</span> <span class="hashtag">#food</span> <span class="hashtag">#pasta</span>
+        </div>
+      </div>
+      <div class="comments-section">
+        <div class="comment-input">
+          <div class="avatar" style="background: #9b59b6;">JD</div>
+          <input type="text" placeholder="Write a comment..." onclick="showToast('💬 Comment')">
+          <button onclick="showToast('💬 Comment sent')">Post</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Video 3 -->
+    <div class="video-post" data-category="trending">
+      <div class="video-header">
+        <div class="video-header-left">
+          <div class="avatar" style="background: #f39c12;">SR</div>
+          <div class="video-info">
+            <div class="name">Sophia Rodriguez</div>
+            <div class="time">8 hours ago · <i class="fas fa-globe"></i></div>
+          </div>
+        </div>
+        <div class="video-header-right" onclick="showToast('⚙️ More options')">
+          <i class="fas fa-ellipsis-h"></i>
+        </div>
+      </div>
+      <div class="video-container" onclick="togglePlay(this)">
+        <video src="https://www.w3schools.com/html/mov_bbb.mp4" muted playsinline></video>
+        <div class="video-overlay">
+          <div class="play-btn"><i class="fas fa-play"></i></div>
+        </div>
+        <div class="video-duration">3:45</div>
+      </div>
+      <div class="video-actions">
+        <div class="video-actions-left">
+          <button onclick="likeVideo(this)"><i class="fas fa-thumbs-up"></i> <span>856</span></button>
+          <button onclick="showToast('💬 Comments')"><i class="fas fa-comment"></i> <span>42</span></button>
+          <button onclick="showToast('↗️ Share')"><i class="fas fa-share"></i> <span>18</span></button>
+        </div>
+        <div class="video-actions-right">
+          <button onclick="showToast('💾 Save')"><i class="fas fa-bookmark"></i></button>
+        </div>
+      </div>
+      <div class="video-description">
+        <div class="views">567K views</div>
+        <div class="caption">
+          Morning yoga routine for beginners 🧘 <span class="hashtag">#yoga</span> <span class="hashtag">#wellness</span> <span class="hashtag">#morning</span>
+        </div>
+      </div>
+      <div class="comments-section">
+        <div class="comment-input">
+          <div class="avatar" style="background: #9b59b6;">JD</div>
+          <input type="text" placeholder="Write a comment..." onclick="showToast('💬 Comment')">
+          <button onclick="showToast('💬 Comment sent')">Post</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Video 4 -->
+    <div class="video-post" data-category="new">
+      <div class="video-header">
+        <div class="video-header-left">
+          <div class="avatar" style="background: #3498db;">MK</div>
+          <div class="video-info">
+            <div class="name">Michael Kim</div>
+            <div class="time">12 hours ago · <i class="fas fa-globe"></i></div>
+          </div>
+        </div>
+        <div class="video-header-right" onclick="showToast('⚙️ More options')">
+          <i class="fas fa-ellipsis-h"></i>
+        </div>
+      </div>
+      <div class="video-container" onclick="togglePlay(this)">
+        <video src="https://www.w3schools.com/html/mov_bbb.mp4" muted playsinline></video>
+        <div class="video-overlay">
+          <div class="play-btn"><i class="fas fa-play"></i></div>
+        </div>
+        <div class="video-duration">1:28</div>
+      </div>
+      <div class="video-actions">
+        <div class="video-actions-left">
+          <button onclick="likeVideo(this)"><i class="fas fa-thumbs-up"></i> <span>2.1K</span></button>
+          <button onclick="showToast('💬 Comments')"><i class="fas fa-comment"></i> <span>67</span></button>
+          <button onclick="showToast('↗️ Share')"><i class="fas fa-share"></i> <span>45</span></button>
+        </div>
+        <div class="video-actions-right">
+          <button onclick="showToast('💾 Save')"><i class="fas fa-bookmark"></i></button>
+        </div>
+      </div>
+      <div class="video-description">
+        <div class="views">920K views</div>
+        <div class="caption">
+          Best gaming moments of 2024! 🎮 <span class="hashtag">#gaming</span> <span class="hashtag">#esports</span> <span class="hashtag">#clips</span>
+        </div>
+      </div>
+      <div class="comments-section">
+        <div class="comment-input">
+          <div class="avatar" style="background: #9b59b6;">JD</div>
+          <input type="text" placeholder="Write a comment..." onclick="showToast('💬 Comment')">
+          <button onclick="showToast('💬 Comment sent')">Post</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Video 5 -->
+    <div class="video-post" data-category="popular">
+      <div class="video-header">
+        <div class="video-header-left">
+          <div class="avatar" style="background: #e74c3c;">LW</div>
+          <div class="video-info">
+            <div class="name">Lisa Williams</div>
+            <div class="time">1 day ago · <i class="fas fa-globe"></i></div>
+          </div>
+        </div>
+        <div class="video-header-right" onclick="showToast('⚙️ More options')">
+          <i class="fas fa-ellipsis-h"></i>
+        </div>
+      </div>
+      <div class="video-container" onclick="togglePlay(this)">
+        <video src="https://www.w3schools.com/html/mov_bbb.mp4" muted playsinline></video>
+        <div class="video-overlay">
+          <div class="play-btn"><i class="fas fa-play"></i></div>
+        </div>
+        <div class="video-duration">7:02</div>
+      </div>
+      <div class="video-actions">
+        <div class="video-actions-left">
+          <button onclick="likeVideo(this)"><i class="fas fa-thumbs-up"></i> <span>5.6K</span></button>
+          <button onclick="showToast('💬 Comments')"><i class="fas fa-comment"></i> <span>234</span></button>
+          <button onclick="showToast('↗️ Share')"><i class="fas fa-share"></i> <span>112</span></button>
+        </div>
+        <div class="video-actions-right">
+          <button onclick="showToast('💾 Save')"><i class="fas fa-bookmark"></i></button>
+        </div>
+      </div>
+      <div class="video-description">
+        <div class="views">4.5M views</div>
+        <div class="caption">
+          Travel vlog: Exploring Bali 🌴 <span class="hashtag">#travel</span> <span class="hashtag">#bali</span> <span class="hashtag">#adventure</span>
+        </div>
+      </div>
+      <div class="comments-section">
+        <div class="comment-input">
+          <div class="avatar" style="background: #9b59b6;">JD</div>
+          <input type="text" placeholder="Write a comment..." onclick="showToast('💬 Comment')">
+          <button onclick="showToast('💬 Comment sent')">Post</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Bottom Navigation -->
+<div class="bottom-nav">
+  <button class="active" onclick="navigateBottom('Home')">
+    <i class="fas fa-home"></i>
+    <span>Home</span>
+  </button>
+  <button onclick="navigateBottom('Watch')">
+    <i class="fas fa-play-circle"></i>
+    <span>Watch</span>
+    <span class="badge">12</span>
+  </button>
+  <button onclick="navigateBottom('Marketplace')">
+    <i class="fas fa-store"></i>
+    <span>Marketplace</span>
+  </button>
+  <button onclick="navigateBottom('Groups')">
+    <i class="fas fa-users"></i>
+    <span>Groups</span>
+  </button>
+  <button onclick="navigateBottom('Notifications')">
+    <i class="fas fa-bell"></i>
+    <span>Alerts</span>
+    <span class="badge">5</span>
+  </button>
+</div>
+
+<!-- Toast Notification -->
+<div id="toast" style="
+  position: fixed;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #242526;
+  color: #e4e6eb;
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-size: 14px;
+  z-index: 999;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.4s ease;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+  border: 1px solid #3a3b3c;
+  white-space: nowrap;
+  font-weight: 500;
+  pointer-events: none;
+">
+  <span id="toastMessage">Toast message</span>
+</div>
+
+<script>
+  // Toast notification
+  function showToast(message) {
+    const toast = document.getElementById('toast');
+    const toastMsg = document.getElementById('toastMessage');
+    toastMsg.textContent = message;
+    toast.style.opacity = '1';
+    toast.style.visibility = 'visible';
+    clearTimeout(window.toastTimeout);
+    window.toastTimeout = setTimeout(() => {
+      toast.style.opacity = '0';
+      toast.style.visibility = 'hidden';
+    }, 2500);
+  }
+
+  // Video play/pause toggle
+  function togglePlay(container) {
+    const video = container.querySelector('video');
+    const overlay = container.querySelector('.video-overlay');
+    const playBtn = container.querySelector('.play-btn');
+
+    if (video.paused) {
+      video.play();
+      overlay.style.opacity = '0';
+      playBtn.innerHTML = '<i class="fas fa-pause"></i>';
+      // Pause other videos
+      document.querySelectorAll('.video-container video').forEach(v => {
+        if (v !== video && !v.paused) {
+          v.pause();
+          const parent = v.closest('.video-container');
+          if (parent) {
+            parent.querySelector('.video-overlay').style.opacity = '1';
+            parent.querySelector('.play-btn').innerHTML = '<i class="fas fa-play"></i>';
+          }
+        }
+      });
+    } else {
+      video.pause();
+      overlay.style.opacity = '1';
+      playBtn.innerHTML = '<i class="fas fa-play"></i>';
+    }
+  }
+
+  // Like/Unlike video
+  function likeVideo(button) {
+    const icon = button.querySelector('i');
+    const span = button.querySelector('span');
+    const currentLikes = parseInt(span.textContent.replace(/,/g, ''));
+    
+    if (button.classList.contains('liked')) {
+      button.classList.remove('liked');
+      span.textContent = (currentLikes - 1).toLocaleString();
+      showToast('👎 Unliked');
+    } else {
+      button.classList.add('liked');
+      span.textContent = (currentLikes + 1).toLocaleString();
+      showToast('❤️ Liked!');
+      // Like animation
+      icon.style.animation = 'none';
+      setTimeout(() => {
+        icon.style.animation = 'likeAnim 0.4s ease';
+      }, 10);
+    }
+  }
+
+  // Filter videos
+  function filterVideos(filter, button) {
+    // Update active button
+    document.querySelectorAll('.filter-tabs button').forEach(btn => btn.classList.remove('active'));
+    button.classList.add('active');
+    
+    const videos = document.querySelectorAll('.video-post');
+    videos.forEach(video => {
+      const category = video.dataset.category;
+      if (filter === 'all' || category === filter) {
+        video.style.display = 'block';
+        // Add fade animation
+        video.style.animation = 'none';
+        setTimeout(() => {
+          video.style.animation = 'fadeIn 0.4s ease';
+        }, 10);
+      } else {
+        video.style.display = 'none';
+      }
+    });
+    showToast(`📺 Showing ${button.textContent.trim()} videos`);
+  }
+
+  // Bottom navigation
+  function navigateBottom(page) {
+    document.querySelectorAll('.bottom-nav button').forEach(btn => btn.classList.remove('active'));
+    event.target.closest('button').classList.add('active');
+    showToast(`📱 Navigated to ${page}`);
+  }
+
+  // Auto-play first video on load (muted)
+  document.addEventListener('DOMContentLoaded', function() {
+    const firstVideo = document.querySelector('.video-container video');
+    if (firstVideo) {
+      // Don't autoplay to avoid annoying users
+      // Just show it's ready
+    }
+    console.log('🎬 VibeBook loaded!');
+  });
+
+  // Keyboard shortcuts
+  document.addEventListener('keydown', function(e) {
+    if (e.key === ' ' || e.key === 'Space') {
+      e.preventDefault();
+      const video = document.querySelector('.video-container video');
+      if (video) {
+        const container = video.closest('.video-container');
+        togglePlay(container);
+      }
+    }
+    if (e.key === 'l' || e.key === 'L') {
+      const likeBtn = document.querySelector('.video-actions-left button:first-child');
+      if (likeBtn) likeBtn.click();
+    }
+  });
+
+  // Add fadeIn animation
+  const style = document.createElement('style');
+  style.textContent = `
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .video-post {
+      animation: fadeIn 0.4s ease;
+    }
+  `;
+  document.head.appendChild(style);
+</script>
+
+</body>
+</html>
