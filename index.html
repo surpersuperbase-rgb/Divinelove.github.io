@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>OPAY · bank style</title>
+  <!-- Font Awesome Icons (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: #f4f7fc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 12px;
+    }
+
+    /* main card – mimics OPay style */
+    .bank-card {
+      max-width: 380px;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 32px;
+      box-shadow: 0 20px 40px rgba(0, 20, 50, 0.08), 0 8px 16px rgba(0,0,0,0.02);
+      padding: 20px 18px 12px;
+      transition: all 0.2s;
+      border: 1px solid rgba(0, 40, 80, 0.04);
+    }
+
+    /* header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .greeting {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.3px;
+      color: #0b1b33;
+    }
+    .greeting small {
+      font-weight: 400;
+      font-size: 16px;
+      color: #2c3e5c;
+    }
+    .icon-bell {
+      background: #f0f4fe;
+      width: 42px;
+      height: 42px;
+      border-radius: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #1a3a6b;
+      font-size: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+    }
+
+    /* balance */
+    .balance-section {
+      margin-top: 18px;
+      margin-bottom: 6px;
+    }
+    .balance-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: #3e5a7a;
+      letter-spacing: 0.3px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .balance-label i {
+      font-size: 12px;
+      color: #3e7bfa;
+    }
+    .balance-amount {
+      font-size: 34px;
+      font-weight: 700;
+      color: #0b1b33;
+      letter-spacing: -0.5px;
+      margin-top: 2px;
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .balance-amount span {
+      font-size: 16px;
+      font-weight: 500;
+      color: #2f5a9c;
+      background: #e9f0fe;
+      padding: 4px 12px;
+      border-radius: 30px;
+      letter-spacing: 0.2px;
+    }
+    .history-link {
+      font-size: 14px;
+      font-weight: 500;
+      color: #1f4e9e;
+      margin-top: 2px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      border: none;
+      padding: 6px 0;
+      cursor: default;
+    }
+    .history-link i {
+      font-size: 14px;
+    }
+
+    /* add money + action row */
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      background: #f2f8ff;
+      padding: 12px 14px;
+      border-radius: 50px;
+      margin: 16px 0 12px;
+    }
+    .add-money-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #0b2b5c;
+      color: white;
+      border: none;
+      padding: 8px 22px 8px 18px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: 0.3px;
+      box-shadow: 0 4px 10px rgba(11, 43, 92, 0.15);
+      cursor: default;
+    }
+    .add-money-btn i {
+      font-size: 15px;
+    }
+    .quick-actions {
+      display: flex;
+      gap: 6px;
+    }
+    .quick-actions div {
+      background: white;
+      padding: 6px 14px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #11346b;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.02);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      border: 1px solid rgba(0, 40, 80, 0.04);
+    }
+    .quick-actions i {
+      font-size: 12px;
+      color: #2f5a9c;
+    }
+
+    /* take control banner */
+    .control-banner {
+      background: #e5efff;
+      border-radius: 40px;
+      padding: 12px 18px;
+      margin: 12px 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .control-banner .left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .control-banner .left i {
+      font-size: 26px;
+      color: #1a3a6b;
+      background: white;
+      padding: 8px;
+      border-radius: 40px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+    }
+    .control-banner .text {
+      font-weight: 600;
+      font-size: 15px;
+      color: #0b1b33;
+    }
+    .control-banner .text small {
+      display: block;
+      font-weight: 400;
+      font-size: 12px;
+      color: #3a5f8a;
+    }
+    .control-banner .badge {
+      background: #0b2b5c;
+      color: white;
+      border-radius: 40px;
+      padding: 6px 16px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.2px;
+    }
+
+    /* up to 6% + grid */
+    .percent-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f0f7ff;
+      padding: 10px 20px 10px 18px;
+      border-radius: 50px;
+      margin: 10px 0 14px;
+      border: 1px solid rgba(0, 70, 150, 0.06);
+    }
+    .percent-badge i {
+      color: #0066cc;
+      font-size: 18px;
+    }
+    .percent-badge strong {
+      font-size: 20px;
+      font-weight: 700;
+      color: #003a7a;
+    }
+    .percent-badge span {
+      font-weight: 500;
+      color: #1a4a7a;
+      font-size: 14px;
+    }
+
+    /* service grid */
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin: 12px 0 10px;
+    }
+    .service-item {
+      background: #fafcff;
+      border-radius: 24px;
+      padding: 10px 0 6px;
+      text-align: center;
+      transition: 0.1s;
+      border: 1px solid #eef4fc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .service-item i {
+      font-size: 20px;
+      color: #0b2b5c;
+      background: #e3edfe;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 30px;
+    }
+    .service-item .label {
+      font-size: 11px;
+      font-weight: 500;
+      color: #1d3b62;
+      letter-spacing: -0.1px;
+    }
+    .service-item .hot {
+      background: #fd6b4a;
+      color: white;
+      font-size: 9px;
+      font-weight: 700;
+      padding: 1px 8px;
+      border-radius: 30px;
+      margin-top: -2px;
+    }
+    .service-item .big-num {
+      font-weight: 700;
+      font-size: 14px;
+      color: #00337a;
+      margin-top: 2px;
+    }
+
+    /* second row: SafeBox, Loan, Invitation */
+    .service-grid.second {
+      grid-template-columns: repeat(3, 1fr);
+      margin-top: 2px;
+      margin-bottom: 12px;
+    }
+    .service-grid.second .service-item {
+      background: #fafcff;
+    }
+
+    /* Click for security + grow savings */
+    .security-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      background: #f2f8ff;
+      border-radius: 50px;
+      padding: 8px 14px 8px 18px;
+      margin: 12px 0 6px;
+    }
+    .security-row .left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .security-row .left i {
+      color: #1f4e9e;
+      font-size: 18px;
+    }
+    .security-row .left span {
+      font-weight: 500;
+      color: #0b1b33;
+      font-size: 14px;
+    }
+    .security-row .right {
+      background: #0b2b5c;
+      color: white;
+      padding: 4px 16px;
+      border-radius: 40px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+
+    .grow-savings {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #f0f7ff;
+      border-radius: 40px;
+      padding: 12px 18px;
+      border: 1px solid rgba(0, 70, 150, 0.08);
+    }
+    .grow-savings i {
+      font-size: 22px;
+      color: #0b2b5c;
+      background: white;
+      padding: 8px;
+      border-radius: 30px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+    }
+    .grow-savings .text {
+      font-weight: 600;
+      color: #0b1b33;
+      font-size: 15px;
+    }
+    .grow-savings .text small {
+      font-weight: 400;
+      font-size: 12px;
+      color: #3a5f8a;
+      display: block;
+    }
+
+    /* bottom nav */
+    .bottom-nav {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      margin-top: 24px;
+      padding: 8px 0 4px;
+      border-top: 1px solid rgba(0, 40, 80, 0.05);
+    }
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 12px;
+      color: #647a9e;
+      transition: 0.1s;
+      cursor: default;
+      padding: 4px 8px;
+    }
+    .nav-item i {
+      font-size: 22px;
+      color: #50668b;
+    }
+    .nav-item.active i {
+      color: #0b2b5c;
+    }
+    .nav-item.active {
+      color: #0b2b5c;
+      font-weight: 600;
+    }
+    .nav-item span {
+      font-weight: 500;
+    }
+
+    /* tiny extras */
+    .spacer {
+      height: 2px;
+    }
+    .flex {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .text-muted {
+      color: #3e5a7a;
+    }
+    .bg-soft {
+      background: #f2f8ff;
+    }
+
+    /* responsiveness */
+    @media (max-width: 400px) {
+      .service-grid {
+        gap: 4px;
+      }
+      .action-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        border-radius: 30px;
+      }
+      .quick-actions {
+        justify-content: center;
+      }
+      .control-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="bank-card">
+
+  <!-- header: Hi, DIVINELOVE -->
+  <div class="header">
+    <div class="greeting">
+      Hi, <strong>DIVINELOVE</strong> <small>👋</small>
+    </div>
+    <div class="icon-bell">
+      <i class="far fa-bell"></i>
+    </div>
+  </div>
+
+  <!-- balance & history -->
+  <div class="balance-section">
+    <div class="balance-label">
+      <i class="fas fa-wallet"></i> Available Balance
+    </div>
+    <div class="balance-amount">
+      ₦ 245,800.00
+      <span>+₦1.2k</span>
+    </div>
+    <div class="history-link">
+      <i class="fas fa-clock-rotate-left"></i> Transaction History
+    </div>
+  </div>
+
+  <!-- + Add Money + To OPay, To Bank, Withdraw -->
+  <div class="action-row">
+    <div class="add-money-btn">
+      <i class="fas fa-plus-circle"></i> Add Money
+    </div>
+    <div class="quick-actions">
+      <div><i class="fas fa-arrow-right-arrow-left"></i> To OPay</div>
+      <div><i class="fas fa-building-columns"></i> To Bank</div>
+      <div><i class="fas fa-arrow-up-from-bracket"></i> Withdraw</div>
+    </div>
+  </div>
+
+  <!-- Take Control, Stay Informed -->
+  <div class="control-banner">
+    <div class="left">
+      <i class="fas fa-envelope"></i>
+      <div class="text">
+        Take Control, Stay Informed
+        <small>Add your email, get the latest from OPay</small>
+      </div>
+    </div>
+    <div class="badge">+ Add</div>
+  </div>
+
+  <!-- Up to 6% + Airtime, Data, Betting, TV, Hot, N5600 -->
+  <div class="percent-badge">
+    <i class="fas fa-arrow-trend-up"></i>
+    <strong>Up to 6%</strong> <span>cashback</span>
+  </div>
+
+  <!-- first grid: Airtime, Data, Betting, TV, Hot + N5600 -->
+  <div class="service-grid">
+    <div class="service-item"><i class="fas fa-phone"></i><span class="label">Airtime</span></div>
+    <div class="service-item"><i class="fas fa-wifi"></i><span class="label">Data</span></div>
+    <div class="service-item"><i class="fas fa-dice"></i><span class="label">Betting</span></div>
+    <div class="service-item"><i class="fas fa-tv"></i><span class="label">TV</span></div>
+    <div class="service-item">
+      <i class="fas fa-fire" style="color: #e65c2e; background: #fee3d6;"></i>
+      <span class="label">Hot</span>
+      <span class="big-num">N5600</span>
+    </div>
+  </div>
+
+  <!-- second grid: SafeBox, Loan, Invitation -->
+  <div class="service-grid second">
+    <div class="service-item"><i class="fas fa-shield"></i><span class="label">SafeBox</span></div>
+    <div class="service-item"><i class="fas fa-hand-holding-dollar"></i><span class="label">Loan</span></div>
+    <div class="service-item"><i class="fas fa-user-plus"></i><span class="label">Invitation</span></div>
+  </div>
+
+  <!-- Click for Security & Grow your savings -->
+  <div class="security-row">
+    <div class="left">
+      <i class="fas fa-shield-halved"></i>
+      <span>Click for Security</span>
+    </div>
+    <div class="right">🔒</div>
+  </div>
+
+  <div class="grow-savings">
+    <i class="fas fa-piggy-bank"></i>
+    <div class="text">
+      Grow your savings
+      <small>Start saving with up to 12% p.a.</small>
+    </div>
+  </div>
+
+  <!-- bottom navigation: Home, Rewards, Finance, Cards, Me -->
+  <div class="bottom-nav">
+    <div class="nav-item active"><i class="fas fa-house"></i><span>Home</span></div>
+    <div class="nav-item"><i class="fas fa-gift"></i><span>Rewards</span></div>
+    <div class="nav-item"><i class="fas fa-chart-line"></i><span>Finance</span></div>
+    <div class="nav-item"><i class="fas fa-credit-card"></i><span>Cards</span></div>
+    <div class="nav-item"><i class="fas fa-user"></i><span>Me</span></div>
+  </div>
+
+  <!-- tiny extra note: all colors are OPay-inspired -->
+  <div style="margin-top: 12px; font-size: 10px; color: #a0b8d4; text-align: center; letter-spacing: 0.3px; border-top: 1px solid #edf3fc; padding-top: 12px;">
+    <i class="fas fa-circle" style="color: #0b2b5c; font-size: 6px; margin-right: 4px;"></i> 
+    Secure · OPay style
+  </div>
+</div>
+</body>
+</html>
